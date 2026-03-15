@@ -120,6 +120,11 @@
             text-decoration: line-through;
         }
         
+        .tag.ie {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
         .repo-name {
             font-family: monospace;
             background: #f5f5f5;
@@ -248,21 +253,23 @@
             <button class="filter-btn" onclick="filterProjects('video')">📺 视频</button>
             <button class="filter-btn" onclick="filterProjects('store')">🛒 商店</button>
             <button class="filter-btn" onclick="filterProjects('search')">🔍 搜索</button>
+            <button class="filter-btn" onclick="filterProjects('ie')">🌐 IE</button>
+            <button class="filter-btn" onclick="filterProjects('other')">📦 其他</button>
         </div>
         
         <div class="projects-grid" id="projectsGrid"></div>
         
         <div class="footer">
             <p>© 2025 Michael 的学习项目 | 所有演示仅用于教育目的</p>
-            <p><a href="https://github.com/Michaellizhihang">GitHub</a> | 最后更新: 2026.03.15</p>
+            <p><a href="https://github.com/Michaellizhihang">GitHub</a> | 最后更新: 2026.03.16</p>
         </div>
     </div>
     
     <div class="modal" id="disclaimerModal">
         <div class="modal-content">
             <h3>⚖️ 法律免责声明</h3>
-            <p><strong>1. 非关联声明</strong><br>本项目为个人学习演示项目，与 Google LLC 及其关联公司没有任何关联，未经任何公司赞助、授权或认可。</p>
-            <p><strong>2. 仅限演示用途</strong><br>所有界面均为 UI 演示，不提供真实服务、数据或功能。任何搜索结果、地图数据、视频内容均为模拟演示。</p>
+            <p><strong>1. 非关联声明</strong><br>本项目为个人学习演示项目，与 Google LLC、Microsoft 及其关联公司没有任何关联，未经任何公司赞助、授权或认可。</p>
+            <p><strong>2. 仅限演示用途</strong><br>所有界面均为 UI 演示，不提供真实服务、数据或功能。任何搜索结果、地图数据、视频内容、浏览器界面均为模拟演示。</p>
             <p><strong>3. 商标声明</strong><br>所有商标、Logo、品牌名称均为其各自所有者的财产。项目中对任何商标的引用仅用于识别目的，不表示 endorsement。</p>
             <p><strong>4. 无混淆意图</strong><br>本项目明确声明无意误导用户认为其是任何公司的官方产品。如需官方服务，请访问相应官方网站。</p>
             <p><strong>5. 无保证声明</strong><br>本软件按“原样”提供，不提供任何明示或暗示的保证。使用本项目所产生的任何风险由用户自行承担。</p>
@@ -384,13 +391,13 @@
             },
             {
                 id: 12,
-                name: "🌐 Old Internet",
-                desc: "复古互联网界面概念",
+                name: "🌐 复古 IE 浏览器",
+                desc: "Internet Explorer 复古界面概念，怀旧风格浏览器演示",
                 repo: "Old-Internet-Explorer",
-                oldName: null,
-                tags: ["retro", "concept"],
+                oldName: "Old-Internet-",
+                tags: ["browser", "retro", "ie"],
                 icon: "🌐",
-                category: "other"
+                category: "ie"
             }
         ];
         
@@ -406,7 +413,7 @@
                     <div class="project-title">${project.name}</div>
                     <div class="project-desc">${project.desc}</div>
                     <div class="tags">
-                        ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        ${project.tags.map(tag => `<span class="tag ${tag === 'ie' ? 'ie' : ''}">${tag}</span>`).join('')}
                         ${project.oldName ? `<span class="tag old">曾用名: ${project.oldName}</span>` : ''}
                     </div>
                     <div class="repo-name">${project.repo}</div>
